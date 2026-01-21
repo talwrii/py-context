@@ -1,20 +1,20 @@
 [build-system]
-requires = ["setuptools>=45", "wheel"]
+requires = [ "setuptools>=45", "wheel",]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "py-context"
-version = "0.1.0"
+version = "1.0.0"
 description = "Fetch context for pasting into LLM - extract Python module dependencies"
 readme = "README.md"
 requires-python = ">=3.7"
-authors = [
-    {name = "Your Name", email = "your.email@example.com"},
-]
+[[project.authors]]
+name = "Your Name"
+email = "your.email@example.com"
 
 [project.scripts]
 py-context = "py_context.main:main"
 
 [tool.setuptools.packages.find]
-where = ["."]
-include = ["py_context*"]
+where = [ ".",]
+include = [ "py_context*",]
