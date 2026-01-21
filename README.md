@@ -1,5 +1,5 @@
-# py-context
-Fetch context for pasting into LLM.
+# llm-paste
+Fetch context from python projecst to paste into an LLM.
 
 AI generated code.
 
@@ -16,8 +16,8 @@ Claude code and LLMs in general with MCP can read code on demand. This may be a 
 Fetch all context related to a particular file.
 
 ```
-py-context modules:file.py
-py-context scripts
+llm-paste modules:file.py
+llm-paste scripts
 ```
 
 ## About

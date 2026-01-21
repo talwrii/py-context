@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-py-context - Extract module and its dependencies for LLM context
+llm-paste - Extract module and its dependencies for LLM context
 """
 import ast
 import subprocess
@@ -211,7 +211,7 @@ def get_script_help(script_name):
 
 
 def cmd_module(target_arg):
-    """Handle 'py-context module <target>' command."""
+    """Handle 'llm-paste module <target>' command."""
     target_path = Path(target_arg)
     if target_path.exists() and target_path.is_file():
         root_dir = find_project_root(target_path.parent)
@@ -263,7 +263,7 @@ def cmd_module(target_arg):
 
 
 def cmd_summary():
-    """Handle 'py-context summary' command."""
+    """Handle 'llm-paste summary' command."""
     root_dir = find_project_root(Path.cwd())
     modules, _ = build_module_graph(root_dir)
     entry_points = get_entry_points(root_dir)
@@ -301,7 +301,7 @@ def cmd_summary():
 
 
 def cmd_scripts():
-    """Handle 'py-context scripts' command - list entry points and their --help."""
+    """Handle 'llm-paste scripts' command - list entry points and their --help."""
     root_dir = find_project_root(Path.cwd())
     entry_points = get_entry_points(root_dir)
     
@@ -328,9 +328,9 @@ def cmd_scripts():
 def main():
     if len(sys.argv) < 2:
         print("Usage:")
-        print("  py-context module <file.py|module.name>")
-        print("  py-context summary")
-        print("  py-context scripts")
+        print("  llm-paste module <file.py|module.name>")
+        print("  llm-paste summary")
+        print("  llm-paste scripts")
         sys.exit(1)
     
     cmd = sys.argv[1]
@@ -341,7 +341,7 @@ def main():
         cmd_scripts()
     elif cmd == 'module':
         if len(sys.argv) < 3:
-            print("Usage: py-context module <file.py|module.name>")
+            print("Usage: llm-paste module <file.py|module.name>")
             sys.exit(1)
         cmd_module(sys.argv[2])
     else:
